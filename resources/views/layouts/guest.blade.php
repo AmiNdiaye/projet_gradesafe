@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>{{ config('app.name', 'GradeSafe') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="font-display antialiased">
+    <div class="min-h-screen bg-background-light dark:bg-background-dark flex flex-col justify-center py-10 px-4">
+        <div class="mx-auto w-full max-w-md">
+            <a href="/" wire:navigate class="flex items-center justify-center gap-3 mb-8">
+                <div class="flex items-center justify-center size-12 rounded-xl bg-primary text-white shadow-lg">
+                    <span class="material-symbols-outlined icon-filled">verified_user</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-xl font-bold leading-none tracking-tight">GradeSafe</h1>
+                    <p class="text-muted-light dark:text-muted-dark text-xs mt-1">Plateforme académique</p>
+                </div>
+            </a>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/" wire:navigate>
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
-
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="w-full bg-surface-light dark:bg-surface-dark shadow-sm rounded-xl border border-border-light dark:border-border-dark p-6 sm:p-8">
                 {{ $slot }}
             </div>
         </div>
-    </body>
+    </div>
+    @livewireScripts
+</body>
 </html>
