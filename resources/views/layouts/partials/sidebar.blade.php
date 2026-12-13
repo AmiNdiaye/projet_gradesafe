@@ -21,6 +21,12 @@
             'any'   => ['notes.validate-filiere', 'notes.reject', 'notes.lock', 'notes.submit'],
         ],
         [
+            'label' => 'Jurys & Délibération',
+            'icon'  => 'gavel',
+            'route' => 'jurys.index',
+            'any'   => ['jurys.start'],
+        ],
+        [
             'label' => 'Gestion académique',
             'icon'  => 'school',
             'route' => 'academique.index',

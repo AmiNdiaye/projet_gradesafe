@@ -5,6 +5,7 @@ use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Jurys\JurysIndex;
 use App\Livewire\Notes\NotesIndex;
 use App\Livewire\Scan\CorrectOcr;
 use App\Livewire\Scan\ScanIndex;
@@ -47,6 +48,10 @@ Route::middleware(['auth', 'permission:etudiants.manage'])->group(function () {
 
 Route::middleware(['auth', 'permission:notes.submit|notes.validate-filiere|notes.reject|notes.lock'])->group(function () {
     Route::get('/notes', NotesIndex::class)->name('notes.index');
+});
+
+Route::middleware(['auth', 'permission:jurys.start'])->group(function () {
+    Route::get('/jurys', JurysIndex::class)->name('jurys.index');
 });
 
 Route::middleware(['auth'])->prefix('scan')->name('scan.')->group(function () {
