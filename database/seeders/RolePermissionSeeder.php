@@ -31,6 +31,7 @@ class RolePermissionSeeder extends Seeder
             R::ChefDepartement->value => [
                 P::FilieresManage->value,
                 P::ModulesManage->value,
+                P::DepartementsManage->value,
             ],
 
             R::ChefFiliere->value => [

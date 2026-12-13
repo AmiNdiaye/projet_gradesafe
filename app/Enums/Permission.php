@@ -9,6 +9,7 @@ enum Permission: string
     case AuditsRead = 'audits.read';
 
     // Structure académique
+    case AnneesManage = 'annees.manage';
     case DepartementsManage = 'departements.manage';
     case FilieresManage = 'filieres.manage';
     case ModulesManage = 'modules.manage';

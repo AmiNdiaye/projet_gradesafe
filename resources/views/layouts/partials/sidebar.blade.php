@@ -23,8 +23,8 @@
         [
             'label' => 'Gestion académique',
             'icon'  => 'school',
-            'route' => null,
-            'any'   => ['departements.manage', 'filieres.manage', 'modules.manage'],
+            'route' => 'academique.index',
+            'any'   => ['departements.manage', 'filieres.manage', 'modules.manage', 'annees.manage'],
         ],
         [
             'label' => 'Étudiants',
@@ -93,7 +93,7 @@
             @foreach ($visibleItems as $item)
                 @php
                     $url = $item['route'] ? route($item['route']) : '#';
-                    $active = $item['route'] && request()->routeIs($item['route']);
+                    $active = $item['route'] && (request()->routeIs($item['route']) || ($item['route'] === 'academique.index' && request()->routeIs('academique.*')));
                     $disabled = ! $item['route'];
                 @endphp
                 <a href="{{ $url }}"
