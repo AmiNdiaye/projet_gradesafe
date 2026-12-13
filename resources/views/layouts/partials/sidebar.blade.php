@@ -11,7 +11,7 @@
         [
             'label' => 'Importation / Scan',
             'icon'  => 'document_scanner',
-            'route' => null,
+            'route' => 'scan.index',
             'any'   => ['notes.scan', 'notes.import-csv', 'notes.correct-ocr'],
         ],
         [
@@ -93,7 +93,7 @@
             @foreach ($visibleItems as $item)
                 @php
                     $url = $item['route'] ? route($item['route']) : '#';
-                    $active = $item['route'] && (request()->routeIs($item['route']) || ($item['route'] === 'academique.index' && request()->routeIs('academique.*')));
+                    $active = $item['route'] && (request()->routeIs($item['route']) || ($item['route'] === 'academique.index' && request()->routeIs('academique.*')) || ($item['route'] === 'scan.index' && request()->routeIs('scan.*')));
                     $disabled = ! $item['route'];
                 @endphp
                 <a href="{{ $url }}"

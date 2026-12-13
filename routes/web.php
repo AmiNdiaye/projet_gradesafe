@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Scan\ScanFileController;
 use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Scan\CorrectOcr;
+use App\Livewire\Scan\ScanIndex;
 use App\Livewire\Students\EtudiantsIndex;
 use Illuminate\Support\Facades\Route;
 
@@ -39,6 +42,19 @@ Route::middleware(['auth'])->prefix('academique')->name('academique.')->group(fu
 
 Route::middleware(['auth', 'permission:etudiants.manage'])->group(function () {
     Route::get('/etudiants', EtudiantsIndex::class)->name('etudiants.index');
+});
+
+Route::middleware(['auth'])->prefix('scan')->name('scan.')->group(function () {
+    Route::get('/', ScanIndex::class)
+        ->middleware('permission:notes.scan')
+        ->name('index');
+
+    Route::get('/correct/{feuille}', CorrectOcr::class)
+        ->middleware('permission:notes.correct-ocr')
+        ->name('correct');
+
+    Route::get('/file/{feuille}', [ScanFileController::class, 'show'])
+        ->name('file');
 });
 
 require __DIR__.'/auth.php';
