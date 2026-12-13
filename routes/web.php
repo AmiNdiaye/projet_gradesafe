@@ -5,6 +5,7 @@ use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Notes\NotesIndex;
 use App\Livewire\Scan\CorrectOcr;
 use App\Livewire\Scan\ScanIndex;
 use App\Livewire\Students\EtudiantsIndex;
@@ -42,6 +43,10 @@ Route::middleware(['auth'])->prefix('academique')->name('academique.')->group(fu
 
 Route::middleware(['auth', 'permission:etudiants.manage'])->group(function () {
     Route::get('/etudiants', EtudiantsIndex::class)->name('etudiants.index');
+});
+
+Route::middleware(['auth', 'permission:notes.submit|notes.validate-filiere|notes.reject|notes.lock'])->group(function () {
+    Route::get('/notes', NotesIndex::class)->name('notes.index');
 });
 
 Route::middleware(['auth'])->prefix('scan')->name('scan.')->group(function () {

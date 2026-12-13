@@ -17,7 +17,7 @@
         [
             'label' => 'Consultation & Validation',
             'icon'  => 'fact_check',
-            'route' => null,
+            'route' => 'notes.index',
             'any'   => ['notes.validate-filiere', 'notes.reject', 'notes.lock', 'notes.submit'],
         ],
         [
