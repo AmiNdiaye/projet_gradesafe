@@ -4,6 +4,7 @@ use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Students\EtudiantsIndex;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
@@ -34,6 +35,10 @@ Route::middleware(['auth'])->prefix('academique')->name('academique.')->group(fu
     Route::get('/annees', AnneesIndex::class)
         ->middleware('permission:annees.manage')
         ->name('annees');
+});
+
+Route::middleware(['auth', 'permission:etudiants.manage'])->group(function () {
+    Route::get('/etudiants', EtudiantsIndex::class)->name('etudiants.index');
 });
 
 require __DIR__.'/auth.php';

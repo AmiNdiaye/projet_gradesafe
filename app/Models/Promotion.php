@@ -35,6 +35,11 @@ class Promotion extends Model implements Auditable
         return $this->hasMany(SessionExamen::class);
     }
 
+    public function inscriptions(): HasMany
+    {
+        return $this->hasMany(Inscription::class);
+    }
+
     protected function libelle(): Attribute
     {
         return Attribute::make(

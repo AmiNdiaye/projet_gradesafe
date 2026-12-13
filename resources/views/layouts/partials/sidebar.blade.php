@@ -29,7 +29,7 @@
         [
             'label' => 'Étudiants',
             'icon'  => 'groups',
-            'route' => null,
+            'route' => 'etudiants.index',
             'any'   => ['etudiants.manage'],
         ],
         [
