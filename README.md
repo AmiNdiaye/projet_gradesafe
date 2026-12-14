@@ -1,58 +1,200 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GradeSafe
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Plateforme Laravel de numérisation, validation et archivage des notes académiques.**
 
-## About Laravel
+Un enseignant scanne une feuille de notes → l'OCR en extrait les valeurs → le chef de filière valide → la scolarité verrouille → le jury délibère → l'étudiant télécharge son bulletin PDF. Tout est tracé, immuable une fois verrouillé, et conforme aux règles de calcul UAHB (compensation, mentions, décisions jury).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Projet d'atelier Backend II — tourne en local sur Windows avec XAMPP.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Stack
 
-## Learning Laravel
+| Couche | Choix |
+|---|---|
+| Langage | PHP 8.3 |
+| Framework | Laravel 13.x |
+| Base de données | MySQL 8 (via XAMPP) |
+| UI | Blade + Livewire 3 + TailwindCSS |
+| Auth | Laravel Breeze (Livewire) |
+| Rôles & permissions | Spatie Laravel Permission |
+| OCR | Tesseract + `thiagoalessio/tesseract_ocr` (avec fallback Mock) |
+| Exports | DomPDF (`barryvdh/laravel-dompdf`) + Excel (`maatwebsite/excel`) |
+| Audit log | `owen-it/laravel-auditing` |
+| Queue | driver `database` (pas de Redis) |
+| Tests | Pest 4 — 54 tests, 135 assertions |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Rôles et parcours
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Six rôles définis par CLAUDE.md, chacun avec sa propre sidebar et ses permissions :
 
-## Agentic Development
+| Rôle | Peut faire |
+|---|---|
+| **Admin** | Tout (y compris gestion utilisateurs, audit log) |
+| **ChefDepartement** | Gérer filières, modules, départements |
+| **ChefFiliere** | Valider / verrouiller les notes, délibérer en jury |
+| **Scolarite** | Importer étudiants, gérer scans, exporter bulletins et Excel brut |
+| **Enseignant** | Scanner une feuille, corriger l'OCR, soumettre ses notes |
+| **Etudiant** | Consulter ses notes verrouillées, télécharger son bulletin PDF |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Workflow métier
 
-php artisan boost:install
+```
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────────┐    ┌───────────┐
+│ Upload   │───▶│ OCR auto │───▶│ Brouillon│───▶│    Soumis    │───▶│  Validé   │
+│ PDF/img  │    │ (queue)  │    │  (ensei- │    │ (enseignant) │    │  filière  │
+└──────────┘    └──────────┘    │  gnant)  │    └──────────────┘    │(chef fil.)│
+                                └──────────┘                        └─────┬─────┘
+                                                                          │
+                                                                          ▼
+┌──────────┐    ┌──────────────┐    ┌──────────────┐    ┌───────────────────┐
+│ Bulletin │◀───│   Exports    │◀───│ Délibération │◀───│    Verrouillé     │
+│   PDF    │    │ PDF / Excel  │    │     jury     │    │   (immuable —     │
+│ étudiant │    │ (scolarité)  │    │ (chef fil.)  │    │  observer global) │
+└──────────┘    └──────────────┘    └──────────────┘    └───────────────────┘
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**Règles de calcul** (CLAUDE.md) :
+- Note module = CC × 0.4 + Exam × 0.6 (poids configurable par module)
+- Moyenne semestre = Σ(note × coeff) / Σ(coeff)
+- Max(Normale, Rattrapage) retenu
+- Compensation : moyenne ≥ 10 + modules entre 7 et 10 autorisés
+- Note éliminatoire → Ajourné automatique
+- Mentions : Passable (10), AB (12), B (14), TB (16)
+- Décisions : Admis, Admis par compensation, Admis en dette, Ajourné, Redouble
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Démarrage local
 
-## Code of Conduct
+**Prérequis** : PHP 8.3, Composer, Node.js 18+, XAMPP (MySQL) ou Laragon, MySQL 8.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+# 1. Cloner et installer
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 
-## Security Vulnerabilities
+# 2. Démarrer MySQL dans XAMPP, puis créer la base
+# (via phpMyAdmin ou en CLI : CREATE DATABASE gradesafe CHARACTER SET utf8mb4;)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 3. Migrations + données de démo
+php artisan migrate:fresh --seed
+php artisan storage:link
+npm run build
 
-## License
+# 4. Lancer (2 terminaux)
+php artisan serve           # Terminal 1 — HTTP sur http://127.0.0.1:8000
+php artisan queue:work      # Terminal 2 — queue OCR
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Identifiants de démo
+
+Seedés par `AdminUserSeeder` et `AcademicDemoSeeder` :
+
+| Rôle | Email | Mot de passe |
+|---|---|---|
+| Admin | `admin@gradesafe.local` | `password` |
+| Enseignant | `benali@gradesafe.local` | `password` |
+| Enseignant | `mansouri@gradesafe.local` | `password` |
+
+Données seedées : 1 année 2026-2027, 5 niveaux (L1→M2), 2 départements (SI, SM), 3 filières (GI, GL, MA), 9 promotions, 10 modules, 18 sessions, 20 étudiants, 24 notes réparties sur les 6 statuts, 12 délibérations.
+
+---
+
+## Démo OCR sans Tesseract
+
+Si Tesseract n'est pas installé sur la machine, `OcrFactory` bascule automatiquement sur `MockOcrService` qui lit le fichier en texte brut. Pour tester le pipeline complet :
+
+1. Créer un fichier `demo.txt` :
+   ```
+   ETU000001;14;12
+   ETU000002;10;8
+   ETU000003;16;17
+   ```
+2. Login → **Importation / Scan** → choisir un module + une session → uploader `demo.txt`
+3. Le job queue parse, crée les notes en Brouillon, confiance = 100
+
+---
+
+## Tests
+
+```powershell
+php artisan test                      # suite complète (~14 s)
+php artisan test --testsuite=Unit     # tests purs (<1 s)
+php artisan test --filter=Grading     # juste GradingService
+```
+
+**54 tests / 135 assertions — tous verts :**
+- `OcrResultParserTest` (9 cas : séparateurs, virgule décimale, clamp 0-20…)
+- `MentionJuryTest` (6 cas : seuils 10/12/14/16)
+- `NoteObserverTest` (7 cas : verrouillage immuable + recalcul moyenne)
+- `GradingServiceTest` (8 cas : arbre de décision complet)
+- Tests Breeze standards (auth, profil, register, logout)
+
+---
+
+## Structure du projet
+
+```
+app/
+├── Enums/              # 7 enums métier (Role, Permission, StatutNote…)
+├── Exports/            # Classes XLSX (NotesRawExport)
+├── Http/Controllers/   # Export, Scan (fichier binaire auth)
+├── Jobs/               # ProcessOcrJob (queue)
+├── Livewire/           # Academic, Admin, Exports, Jurys, Notes, Portal, Scan, Students
+├── Models/             # Noms FR (Etudiant, Module, Filiere, Note…)
+├── Observers/          # NoteObserver (verrouillage bloquant)
+├── Policies/           # NotePolicy (transitions autorisées)
+└── Services/           # Grading, Ocr (driver Tesseract + Mock), Export (PDF)
+
+database/
+├── migrations/         # 16 tables métier + audits
+├── seeders/            # RolePermission + AdminUser + AcademicDemo + StudentsDemo
+│                       # + NotesDemo + DeliberationsDemo
+└── factories/          # Factory par entité
+
+resources/views/
+├── layouts/            # app.blade.php + sidebar + topbar + toasts
+├── livewire/           # Toutes les pages Livewire
+├── pdf/                # Templates Blade pour DomPDF (_shared, bulletin, pv)
+└── pages/auth/         # Breeze (relookées GradeSafe)
+
+tests/
+├── Feature/            # NoteObserver, GradingService, auth, profile
+└── Unit/               # OcrResultParser, MentionJury
+```
+
+---
+
+## Hors scope (volontairement)
+
+CLAUDE.md précise ce que GradeSafe **ne fait pas** :
+
+- Pas de Docker, pas de CI/CD, pas de cloud — le projet tourne en local
+- Pas de 2FA ni de biométrie (évolution future)
+- Pas d'intégration SIS, pas d'API externe, pas d'IA de prédiction
+- Pas de Redis (queue sur DB), pas de S3 (storage local)
+
+Ces limitations sont **des choix explicites** du cahier des charges, pas des oublis.
+
+---
+
+## Documentation complémentaire
+
+- `CLAUDE.md` — mémoire projet, règles métier, conventions
+- `docs/analyse.md` — cahier des charges révisé, architecture, modèle de données, roadmap
+- `maquettes/` — 7 maquettes HTML sources
+
+---
+
+## Licence
+
+Projet académique UAHB — atelier Backend II.
