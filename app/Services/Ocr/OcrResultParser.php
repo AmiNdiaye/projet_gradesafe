@@ -26,8 +26,14 @@ class OcrResultParser
                 continue;
             }
 
-            // Normaliser séparateurs → espace
-            $norm = preg_replace('/[;,|\t]+/', ' ', $ligne);
+            // Si la ligne a un vrai séparateur (; | tab), on considère la virgule comme décimale.
+            // Sinon (CSV à virgules), elle sert de séparateur.
+            if (preg_match('/[;|\t]/', $ligne)) {
+                $norm = preg_replace('/(\d),(\d)/', '$1.$2', $ligne);
+                $norm = preg_replace('/[;|\t]+/', ' ', $norm);
+            } else {
+                $norm = preg_replace('/,+/', ' ', $ligne);
+            }
             $norm = preg_replace('/\s+/', ' ', $norm);
 
             $tokens = explode(' ', $norm);

@@ -43,29 +43,21 @@ test('users can not authenticate with invalid password', function () {
     $this->assertGuest();
 });
 
-test('navigation menu can be rendered', function () {
+test('authenticated user can see dashboard and sidebar', function () {
     $user = User::factory()->create();
 
-    $this->actingAs($user);
-
-    $response = $this->get('/dashboard');
-
-    $response
+    $this->actingAs($user)
+        ->get('/dashboard')
         ->assertOk()
-        ->assertSeeVolt('layout.navigation');
+        ->assertSee('GradeSafe')
+        ->assertSee('Tableau de bord');
 });
 
-test('users can logout', function () {
+test('users can logout via POST /logout', function () {
     $user = User::factory()->create();
 
-    $this->actingAs($user);
-
-    $component = Volt::test('layout.navigation');
-
-    $component->call('logout');
-
-    $component
-        ->assertHasNoErrors()
+    $this->actingAs($user)
+        ->post('/logout')
         ->assertRedirect('/');
 
     $this->assertGuest();

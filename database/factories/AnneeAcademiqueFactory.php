@@ -11,7 +11,7 @@ class AnneeAcademiqueFactory extends Factory
 
     public function definition(): array
     {
-        $start = $this->faker->numberBetween(2024, 2030);
+        $start = $this->faker->unique()->numberBetween(2020, 2050);
 
         return [
             'libelle' => $start.'-'.($start + 1),
