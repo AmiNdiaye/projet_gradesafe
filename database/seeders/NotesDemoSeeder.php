@@ -3,11 +3,12 @@
 namespace Database\Seeders;
 
 use App\Enums\StatutNote;
-use App\Models\Inscription;
+use App\Enums\TypeSession;
 use App\Models\Module;
-use App\Models\Note;
+use App\Models\Promotion;
 use App\Models\SessionExamen;
 use App\Models\User;
+use App\Models\Note;
 use Illuminate\Database\Seeder;
 
 class NotesDemoSeeder extends Seeder
@@ -17,23 +18,34 @@ class NotesDemoSeeder extends Seeder
         $admin = User::where('email', 'admin@gradesafe.local')->first();
         $uid = $admin?->id;
 
-        $modules = Module::with('filiere')->get()->keyBy('id');
-        $sessions = SessionExamen::with('promotion')->get();
+        $promotions = Promotion::with(['inscriptions.etudiant'])->get();
 
         $compteur = 0;
-        foreach ($sessions as $session) {
-            $inscriptions = Inscription::where('promotion_id', $session->promotion_id)->with('etudiant')->get();
-            if ($inscriptions->isEmpty()) {
+
+        foreach ($promotions as $promotion) {
+            if ($promotion->inscriptions->isEmpty()) {
                 continue;
             }
 
-            $sessionModules = $modules->where('filiere_id', $session->promotion?->filiere_id)
-                ->where('semestre_id', $session->semestre_id);
+            $modules = Module::where('filiere_id', $promotion->filiere_id)->get();
 
-            foreach ($sessionModules as $module) {
-                foreach ($inscriptions as $inscription) {
+            foreach ($modules as $module) {
+                $session = SessionExamen::where('promotion_id', $promotion->id)
+                    ->where('semestre_id', $module->semestre_id)
+                    ->where('type', TypeSession::Normale->value)
+                    ->first();
+
+                if (! $session) {
+                    continue;
+                }
+
+                $poidsCc = (float) ($module->poids_cc ?? 0.4);
+                $poidsExam = (float) ($module->poids_exam ?? 0.6);
+
+                foreach ($promotion->inscriptions as $inscription) {
                     $cc = round(mt_rand(400, 1900) / 100, 2);
                     $exam = round(mt_rand(400, 1900) / 100, 2);
+                    $moyenne = round($cc * $poidsCc + $exam * $poidsExam, 2);
                     $statut = match ($compteur++ % 7) {
                         0 => StatutNote::Brouillon,
                         1 => StatutNote::Soumis,
@@ -50,6 +62,7 @@ class NotesDemoSeeder extends Seeder
                         'session_examen_id' => $session->id,
                         'note_cc' => $cc,
                         'note_exam' => $exam,
+                        'moyenne' => $moyenne,
                         'statut' => $statut,
                     ]);
 

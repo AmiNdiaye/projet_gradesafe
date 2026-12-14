@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\Export\ExportController;
 use App\Http\Controllers\Scan\ScanFileController;
 use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Exports\ExportsIndex;
 use App\Livewire\Jurys\JurysIndex;
 use App\Livewire\Notes\NotesIndex;
 use App\Livewire\Scan\CorrectOcr;
@@ -52,6 +54,13 @@ Route::middleware(['auth', 'permission:notes.submit|notes.validate-filiere|notes
 
 Route::middleware(['auth', 'permission:jurys.start'])->group(function () {
     Route::get('/jurys', JurysIndex::class)->name('jurys.index');
+});
+
+Route::middleware(['auth', 'permission:exports.bulletins|exports.raw-data|bulletins.download-own'])->prefix('exports')->name('exports.')->group(function () {
+    Route::get('/', ExportsIndex::class)->name('index');
+    Route::get('/bulletin/{deliberation}', [ExportController::class, 'bulletin'])->name('bulletin');
+    Route::get('/pv/{promotion}/{semestre}', [ExportController::class, 'pvDeliberation'])->name('pv');
+    Route::get('/notes/{promotion}/{semestre}', [ExportController::class, 'notesBrutes'])->name('notes-brutes');
 });
 
 Route::middleware(['auth'])->prefix('scan')->name('scan.')->group(function () {

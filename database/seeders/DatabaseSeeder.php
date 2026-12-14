@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             AcademicDemoSeeder::class,
             StudentsDemoSeeder::class,
             NotesDemoSeeder::class,
+            DeliberationsDemoSeeder::class,
         ]);
     }
 }
