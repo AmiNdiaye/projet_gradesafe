@@ -22,6 +22,8 @@
         </main>
     </div>
 
+    @include('layouts.partials.toasts')
+
     @livewireScripts
 </body>
 </html>

@@ -6,9 +6,12 @@ use App\Livewire\Academic\AnneesIndex;
 use App\Livewire\Academic\DepartementsIndex;
 use App\Livewire\Academic\FilieresIndex;
 use App\Livewire\Academic\ModulesIndex;
+use App\Livewire\Admin\AuditsIndex;
+use App\Livewire\Admin\UsersIndex;
 use App\Livewire\Exports\ExportsIndex;
 use App\Livewire\Jurys\JurysIndex;
 use App\Livewire\Notes\NotesIndex;
+use App\Livewire\Portal\MesNotes;
 use App\Livewire\Scan\CorrectOcr;
 use App\Livewire\Scan\ScanIndex;
 use App\Livewire\Students\EtudiantsIndex;
@@ -54,6 +57,18 @@ Route::middleware(['auth', 'permission:notes.submit|notes.validate-filiere|notes
 
 Route::middleware(['auth', 'permission:jurys.start'])->group(function () {
     Route::get('/jurys', JurysIndex::class)->name('jurys.index');
+});
+
+Route::middleware(['auth', 'permission:users.manage'])->group(function () {
+    Route::get('/admin/utilisateurs', UsersIndex::class)->name('admin.users');
+});
+
+Route::middleware(['auth', 'permission:audits.read'])->group(function () {
+    Route::get('/admin/audits', AuditsIndex::class)->name('admin.audits');
+});
+
+Route::middleware(['auth', 'permission:notes.view-own'])->group(function () {
+    Route::get('/mes-notes', MesNotes::class)->name('portal.mes-notes');
 });
 
 Route::middleware(['auth', 'permission:exports.bulletins|exports.raw-data|bulletins.download-own'])->prefix('exports')->name('exports.')->group(function () {

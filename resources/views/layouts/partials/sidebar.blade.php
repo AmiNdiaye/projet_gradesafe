@@ -41,8 +41,14 @@
         [
             'label' => 'Utilisateurs & Rôles',
             'icon'  => 'manage_accounts',
-            'route' => null,
+            'route' => 'admin.users',
             'any'   => ['users.manage'],
+        ],
+        [
+            'label' => 'Journal d\'audit',
+            'icon'  => 'history',
+            'route' => 'admin.audits',
+            'any'   => ['audits.read'],
         ],
         [
             'label' => 'Exports & Rapports',
@@ -53,20 +59,8 @@
         [
             'label' => 'Mes notes',
             'icon'  => 'grade',
-            'route' => null,
+            'route' => 'portal.mes-notes',
             'any'   => ['notes.view-own'],
-        ],
-        [
-            'label' => 'Archives',
-            'icon'  => 'inventory_2',
-            'route' => null,
-            'any'   => [], // visible pour tout authentifié dans un premier temps
-        ],
-        [
-            'label' => 'Paramètres',
-            'icon'  => 'settings',
-            'route' => null,
-            'any'   => ['users.manage'],
         ],
     ];
 
