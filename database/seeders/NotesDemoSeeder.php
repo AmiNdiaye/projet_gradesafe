@@ -16,7 +16,7 @@ class NotesDemoSeeder extends Seeder
     public function run(): void
     {
         $admin = User::where('email', 'admin@gradesafe.local')->first();
-        $uid = $admin?->id;
+        $adminId = $admin?->id;
 
         $promotions = Promotion::with(['inscriptions.etudiant'])->get();
 
@@ -30,6 +30,10 @@ class NotesDemoSeeder extends Seeder
             $modules = Module::where('filiere_id', $promotion->filiere_id)->get();
 
             foreach ($modules as $module) {
+                // L'enseignant responsable du module soumet les notes ;
+                // l'admin reste le fallback pour les modules sans responsable.
+                $soumetteurId = $module->responsable_id ?? $adminId;
+
                 $session = SessionExamen::where('promotion_id', $promotion->id)
                     ->where('semestre_id', $module->semestre_id)
                     ->where('type', TypeSession::Normale->value)
@@ -67,15 +71,15 @@ class NotesDemoSeeder extends Seeder
                     ]);
 
                     if ($statut !== StatutNote::Brouillon) {
-                        $note->submitted_by = $uid;
+                        $note->submitted_by = $soumetteurId;
                         $note->submitted_at = now()->subDays(5);
                     }
                     if (in_array($statut, [StatutNote::ValideFiliere, StatutNote::Verrouille], true)) {
-                        $note->validated_by = $uid;
+                        $note->validated_by = $adminId;
                         $note->validated_at = now()->subDays(3);
                     }
                     if ($statut === StatutNote::Verrouille) {
-                        $note->locked_by = $uid;
+                        $note->locked_by = $adminId;
                         $note->locked_at = now()->subDays(1);
                     }
                     if ($statut === StatutNote::Rejete) {
