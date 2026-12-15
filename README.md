@@ -97,13 +97,17 @@ php artisan queue:work      # Terminal 2 — queue OCR
 
 ## Identifiants de démo
 
-Seedés par `AdminUserSeeder` et `AcademicDemoSeeder` :
+Seedés par `AdminUserSeeder`, `AcademicDemoSeeder` et `DemoUsersSeeder` :
 
 | Rôle | Email | Mot de passe |
 |---|---|---|
 | Admin | `admin@gradesafe.local` | `password` |
+| Chef de Département | `kone@gradesafe.local` | `password` |
+| Chef de Filière | `diallo@gradesafe.local` | `password` |
+| Scolarité | `scolarite@gradesafe.local` | `password` |
 | Enseignant | `benali@gradesafe.local` | `password` |
 | Enseignant | `mansouri@gradesafe.local` | `password` |
+| Étudiant | `etudiant@gradesafe.local` | `password` |
 
 Données seedées : 1 année 2026-2027, 5 niveaux (L1→M2), 2 départements (SI, SM), 3 filières (GI, GL, MA), 9 promotions, 10 modules, 18 sessions, 20 étudiants, 24 notes réparties sur les 6 statuts, 12 délibérations.
 

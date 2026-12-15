@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             AcademicDemoSeeder::class,
             StudentsDemoSeeder::class,
+            DemoUsersSeeder::class,
             NotesDemoSeeder::class,
             DeliberationsDemoSeeder::class,
         ]);
