@@ -147,10 +147,12 @@ class NotesIndex extends Component
             ->when($this->filtre_statut !== '', fn ($q) => $q->where('statut', $this->filtre_statut));
 
         if (! $user->can('notes.lock') && ! $user->can('notes.validate-filiere') && ! $user->can('notes.reject')) {
-            $query->where('submitted_by', $user->id)
-                ->orWhere(function ($q) use ($user) {
-                    $q->whereNull('submitted_by')->whereHas('feuille', fn ($f) => $f->where('uploader_id', $user->id));
-                });
+            $query->where(function ($q) use ($user) {
+                $q->where('submitted_by', $user->id)
+                    ->orWhere(function ($qq) use ($user) {
+                        $qq->whereNull('submitted_by')->whereHas('feuille', fn ($f) => $f->where('uploader_id', $user->id));
+                    });
+            });
         }
 
         return view('livewire.notes.notes-index', [

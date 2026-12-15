@@ -14,6 +14,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -24,6 +25,7 @@ class EtudiantsIndex extends Component
 {
     use WithFileUploads, WithPagination;
 
+    #[Url(as: 'search', keep: true)]
     public string $search = '';
     public ?int $promotion_filter = null;
     public ?string $groupe_filter = null;
