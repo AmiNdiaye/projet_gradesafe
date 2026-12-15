@@ -54,7 +54,7 @@
             'label' => 'Exports & Rapports',
             'icon'  => 'download',
             'route' => 'exports.index',
-            'any'   => ['exports.bulletins', 'exports.raw-data', 'bulletins.download-own'],
+            'any'   => ['exports.bulletins', 'exports.raw-data'],
         ],
         [
             'label' => 'Mes notes',

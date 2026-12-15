@@ -71,11 +71,17 @@ Route::middleware(['auth', 'permission:notes.view-own'])->group(function () {
     Route::get('/mes-notes', MesNotes::class)->name('portal.mes-notes');
 });
 
-Route::middleware(['auth', 'permission:exports.bulletins|exports.raw-data|bulletins.download-own'])->prefix('exports')->name('exports.')->group(function () {
-    Route::get('/', ExportsIndex::class)->name('index');
+Route::middleware(['auth'])->prefix('exports')->name('exports.')->group(function () {
+    // Index + exports agrégés : réservés admin / scolarité / chef filière.
+    Route::middleware('permission:exports.bulletins|exports.raw-data')->group(function () {
+        Route::get('/', ExportsIndex::class)->name('index');
+        Route::get('/pv/{promotion}/{semestre}', [ExportController::class, 'pvDeliberation'])->name('pv');
+        Route::get('/notes/{promotion}/{semestre}', [ExportController::class, 'notesBrutes'])->name('notes-brutes');
+    });
+
+    // Bulletin individuel : accessible à tout authentifié ; le contrôleur
+    // vérifie en détail exports.bulletins OU (bulletins.download-own + owner).
     Route::get('/bulletin/{deliberation}', [ExportController::class, 'bulletin'])->name('bulletin');
-    Route::get('/pv/{promotion}/{semestre}', [ExportController::class, 'pvDeliberation'])->name('pv');
-    Route::get('/notes/{promotion}/{semestre}', [ExportController::class, 'notesBrutes'])->name('notes-brutes');
 });
 
 Route::middleware(['auth'])->prefix('scan')->name('scan.')->group(function () {
