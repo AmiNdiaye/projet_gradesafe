@@ -8,7 +8,7 @@
 <body>
     <div class="header">
         <h1>GradeSafe — Bulletin de notes</h1>
-        <p>{{ $deliberation->promotion->filiere->intitule }} · {{ $deliberation->promotion->niveau->libelle ?? $deliberation->promotion->niveau->code }}
+        <p>{{ $deliberation->promotion->filiere->nom }} · {{ $deliberation->promotion->niveau->libelle ?? $deliberation->promotion->niveau->code }}
            · Année {{ $deliberation->anneeAcademique->libelle }} · {{ $deliberation->semestre->code }}</p>
     </div>
 

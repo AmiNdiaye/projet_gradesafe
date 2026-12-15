@@ -8,7 +8,7 @@
 <body>
     <div class="header">
         <h1>GradeSafe — Procès-verbal de délibération</h1>
-        <p>{{ $promotion->filiere->intitule }}
+        <p>{{ $promotion->filiere->nom }}
            · {{ $promotion->niveau->libelle ?? $promotion->niveau->code }}
            · Année {{ $promotion->anneeAcademique->libelle }}
            · {{ $semestre->code }}</p>
