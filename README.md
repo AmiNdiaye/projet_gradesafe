@@ -111,6 +111,32 @@ Seedés par `AdminUserSeeder`, `AcademicDemoSeeder` et `DemoUsersSeeder` :
 
 Données seedées : 1 année 2026-2027, 5 niveaux (L1→M2), 2 départements (SI, SM), 3 filières (GI, GL, MA), 9 promotions, 10 modules, 18 sessions, 20 étudiants, 24 notes réparties sur les 6 statuts, 12 délibérations.
 
+Le compte `etudiant@gradesafe.local` est automatiquement relié à l'étudiant qui a le plus de notes verrouillées — son portail « Mes notes » affiche donc des données utiles dès l'arrivée.
+
+---
+
+## Scénario de démo pour la soutenance
+
+Workflow complet **Brouillon → Soumis → Validé filière → Verrouillé → Portail étudiant** à jouer en 5 minutes :
+
+1. **Benali (Enseignant)** se connecte avec `benali@gradesafe.local` → menu **Consultation & Validation**.
+   - Repérer une note de ses modules (INF-101, INF-102, INF-201, INF-205) au statut **Brouillon**.
+   - Cliquer **Soumettre** → la note passe en **Soumis**.
+   - Montrer que Benali n'a aucun bouton « Valider » (séparation des rôles).
+
+2. **Diallo (Chef de Filière)** se connecte avec `diallo@gradesafe.local` → menu **Consultation & Validation**.
+   - Retrouver la note en **Soumis**.
+   - Cliquer **Valider** → la note passe en **Validé filière**.
+   - Cliquer **Verrouiller** → la note passe en **Verrouillé** (immuable).
+
+3. **Preuve d'immuabilité** : depuis l'admin ou le menu notes, tenter de modifier une note verrouillée → l'observer bloque avec le message *« Note verrouillée : toute modification est interdite. »* (couvert par `NoteObserverTest`).
+
+4. **Portail étudiant** : se connecter avec `etudiant@gradesafe.local` → menu **Mes notes**.
+   - La note tout juste verrouillée s'affiche, à côté des autres notes verrouillées et des délibérations.
+   - Télécharger le bulletin PDF depuis **Exports & Rapports**.
+
+5. **(Bonus) Jury & délibération** : avec `diallo@gradesafe.local` → menu **Jurys & Délibération**, choisir une promotion + un semestre → **Délibérer tout** → tableau des décisions (Admis / Admis par compensation / Ajourné…) alimenté par `GradingService` (couvert par 8 tests Pest).
+
 ---
 
 ## Démo OCR sans Tesseract
