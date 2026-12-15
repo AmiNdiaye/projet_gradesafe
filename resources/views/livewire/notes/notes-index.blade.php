@@ -10,7 +10,7 @@
         <select wire:model.live="filtre_filiere" class="form-select rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 px-3 py-2 text-sm focus:border-primary focus:ring-primary">
             <option value="">Toutes les filières</option>
             @foreach ($filieres as $f)
-                <option value="{{ $f->id }}">{{ $f->code }} — {{ $f->intitule }}</option>
+                <option value="{{ $f->id }}">{{ $f->code }} — {{ $f->nom }}</option>
             @endforeach
         </select>
         <select wire:model.live="filtre_module" class="form-select rounded-lg border border-border-light dark:border-border-dark bg-background-light dark:bg-gray-800 px-3 py-2 text-sm focus:border-primary focus:ring-primary">

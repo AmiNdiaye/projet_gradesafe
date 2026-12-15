@@ -156,7 +156,7 @@ class NotesIndex extends Component
         return view('livewire.notes.notes-index', [
             'notes' => $query->orderByDesc('updated_at')->paginate(25),
             'modules' => Module::orderBy('code')->get(['id', 'code', 'intitule']),
-            'filieres' => Filiere::orderBy('code')->get(['id', 'code', 'intitule']),
+            'filieres' => Filiere::orderBy('code')->get(['id', 'code', 'nom']),
             'sessions' => SessionExamen::with(['promotion.filiere', 'promotion.niveau', 'semestre'])->orderByDesc('id')->get(),
             'statuts' => StatutNote::cases(),
         ])->layout('layouts.app');
