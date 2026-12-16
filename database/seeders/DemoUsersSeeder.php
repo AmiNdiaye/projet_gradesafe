@@ -48,22 +48,33 @@ class DemoUsersSeeder extends Seeder
             }
         }
 
-        // Compte étudiant lié à un étudiant qui a réellement des notes verrouillées,
-        // pour que le portail "Mes notes" affiche quelque chose d'utile en démo.
-        // Fallback sur le premier étudiant s'il n'y a pas encore de notes verrouillées.
-        $etudiantId = Note::where('statut', StatutNote::Verrouille->value)
+        // Jusqu'à 3 comptes étudiants liés aux étudiants qui ont le plus de notes
+        // verrouillées, pour pouvoir démontrer en soutenance que chaque étudiant
+        // voit uniquement les siennes depuis le portail "Mes notes".
+        $classement = Note::where('statut', StatutNote::Verrouille->value)
             ->selectRaw('etudiant_id, count(*) as n')
             ->groupBy('etudiant_id')
             ->orderByDesc('n')
-            ->value('etudiant_id');
+            ->limit(3)
+            ->pluck('etudiant_id');
 
-        $etudiant = $etudiantId
-            ? Etudiant::find($etudiantId)
-            : Etudiant::orderBy('matricule')->first();
+        if ($classement->isEmpty()) {
+            $classement = Etudiant::orderBy('matricule')->limit(3)->pluck('id');
+        }
 
-        if ($etudiant) {
+        $emails = ['etudiant@gradesafe.local', 'etudiant2@gradesafe.local', 'etudiant3@gradesafe.local'];
+
+        foreach ($classement as $i => $etudiantId) {
+            if (! isset($emails[$i])) {
+                break;
+            }
+            $etudiant = Etudiant::find($etudiantId);
+            if (! $etudiant) {
+                continue;
+            }
+
             $user = User::updateOrCreate(
-                ['email' => 'etudiant@gradesafe.local'],
+                ['email' => $emails[$i]],
                 [
                     'name' => $etudiant->prenom.' '.$etudiant->nom,
                     'password' => Hash::make('password'),
@@ -75,6 +86,11 @@ class DemoUsersSeeder extends Seeder
             if (! $user->hasRole(Role::Etudiant->value)) {
                 $user->syncRoles([Role::Etudiant->value]);
             }
+
+            // Détacher un éventuel ancien lien du compte vers un autre étudiant.
+            Etudiant::where('user_id', $user->id)
+                ->where('id', '!=', $etudiant->id)
+                ->update(['user_id' => null]);
 
             if ($etudiant->user_id !== $user->id) {
                 $etudiant->user_id = $user->id;

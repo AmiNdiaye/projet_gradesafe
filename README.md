@@ -108,10 +108,12 @@ Seedés par `AdminUserSeeder`, `AcademicDemoSeeder` et `DemoUsersSeeder` :
 | Enseignant | `benali@gradesafe.local` | `password` |
 | Enseignant | `mansouri@gradesafe.local` | `password` |
 | Étudiant | `etudiant@gradesafe.local` | `password` |
+| Étudiant | `etudiant2@gradesafe.local` | `password` |
+| Étudiant | `etudiant3@gradesafe.local` | `password` |
 
 Données seedées : 1 année 2026-2027, 5 niveaux (L1→M2), 2 départements (SI, SM), 3 filières (GI, GL, MA), 9 promotions, 10 modules, 18 sessions, 20 étudiants, 24 notes réparties sur les 6 statuts, 12 délibérations.
 
-Le compte `etudiant@gradesafe.local` est automatiquement relié à l'étudiant qui a le plus de notes verrouillées — son portail « Mes notes » affiche donc des données utiles dès l'arrivée.
+Les trois comptes étudiants sont automatiquement reliés aux trois étudiants qui ont le plus de notes verrouillées : chacun a des données propres à voir dans son portail « Mes notes », ce qui permet de démontrer l'isolation (un étudiant ne voit jamais les notes des autres).
 
 ---
 
