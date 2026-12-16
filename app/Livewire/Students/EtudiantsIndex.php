@@ -188,7 +188,22 @@ class EtudiantsIndex extends Component
             return;
         }
 
-        $header = fgetcsv($handle, 0, ',');
+        // Détecte le délimiteur sur la 1re ligne (Excel FR sauvegarde en `;`).
+        $firstLine = fgets($handle);
+        if ($firstLine === false) {
+            $this->importResult = 'Fichier CSV vide.';
+            fclose($handle);
+
+            return;
+        }
+        $firstLine = ltrim($firstLine, "\xEF\xBB\xBF"); // BOM UTF-8
+        $delimiter = ',';
+        foreach ([',', ';', "\t"] as $candidate) {
+            if (substr_count($firstLine, $candidate) >= substr_count($firstLine, $delimiter)) {
+                $delimiter = $candidate;
+            }
+        }
+        $header = str_getcsv(rtrim($firstLine, "\r\n"), $delimiter);
         $header = array_map(fn ($h) => strtolower(trim((string) $h)), $header ?: []);
 
         $required = ['matricule', 'nom', 'prenom', 'email', 'genre', 'date_naissance', 'filiere_code', 'niveau_code'];
@@ -215,7 +230,7 @@ class EtudiantsIndex extends Component
         $errors = [];
         $line = 1;
 
-        while (($row = fgetcsv($handle, 0, ',')) !== false) {
+        while (($row = fgetcsv($handle, 0, $delimiter)) !== false) {
             $line++;
             if (count($row) !== count($header)) {
                 $skipped++;
