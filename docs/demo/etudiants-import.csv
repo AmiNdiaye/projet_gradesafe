@@ -1,0 +1,31 @@
+matricule,nom,prenom,email,genre,date_naissance,filiere_code,niveau_code,groupe
+ETU2026001,NDIAYE,Aminata,aminata.ndiaye@uahb.sn,F,2004-03-12,GI,L1,A
+ETU2026002,NDIAYE,Pape Ibrahima,pape.ndiaye@uahb.sn,M,2003-11-05,GI,L1,A
+ETU2026003,DIOP,Mariama,mariama.diop@uahb.sn,F,2004-07-22,GI,L1,A
+ETU2026004,FALL,Ousmane,ousmane.fall@uahb.sn,M,2004-01-18,GI,L1,B
+ETU2026005,SOW,Fatou,fatou.sow@uahb.sn,F,2003-09-30,GI,L1,B
+ETU2026006,BA,Moussa,moussa.ba@uahb.sn,M,2003-05-14,GI,L2,A
+ETU2026007,CISSE,Awa,awa.cisse@uahb.sn,F,2003-02-27,GI,L2,A
+ETU2026008,SARR,Ibrahima,ibrahima.sarr@uahb.sn,M,2002-12-03,GI,L2,B
+ETU2026009,NIANG,Khady,khady.niang@uahb.sn,F,2003-06-19,GI,L3,A
+ETU2026010,DIALLO,Mamadou,mamadou.diallo@uahb.sn,M,2002-10-08,GI,L3,A
+ETU2026011,GUEYE,Ndeye,ndeye.gueye@uahb.sn,F,2002-04-11,GL,L2,A
+ETU2026012,KANE,Abdoulaye,abdoulaye.kane@uahb.sn,M,2002-08-26,GL,L2,A
+ETU2026013,SECK,Aissatou,aissatou.seck@uahb.sn,F,2002-11-15,GL,L2,B
+ETU2026014,THIAM,Cheikh,cheikh.thiam@uahb.sn,M,2001-07-02,GL,L3,A
+ETU2026015,FAYE,Rama,rama.faye@uahb.sn,F,2001-03-24,GL,L3,A
+ETU2026016,MBAYE,Souleymane,souleymane.mbaye@uahb.sn,M,2000-09-17,GL,M1,A
+ETU2026017,SY,Astou,astou.sy@uahb.sn,F,2000-12-05,GL,M1,A
+ETU2026018,DIEDHIOU,Lamine,lamine.diedhiou@uahb.sn,M,1999-06-21,GL,M2,A
+ETU2026019,SAMB,Bineta,bineta.samb@uahb.sn,F,2004-04-09,MA,L1,A
+ETU2026020,TOURE,Modou,modou.toure@uahb.sn,M,2004-02-16,MA,L1,A
+ETU2026021,BADJI,Marieme,marieme.badji@uahb.sn,F,2003-10-28,MA,L1,B
+ETU2026022,CAMARA,El Hadji,elhadji.camara@uahb.sn,M,2003-08-13,MA,L2,A
+ETU2026023,SANE,Coumba,coumba.sane@uahb.sn,F,2002-05-07,MA,L2,A
+ETU2026024,TRAORE,Serigne,serigne.traore@uahb.sn,M,2002-01-25,MA,L3,A
+ETU2026025,KEITA,Adja,adja.keita@uahb.sn,F,2001-11-30,MA,M1,A
+ETU2026026,BADIANE,Omar,omar.badiane@uahb.sn,M,2000-08-10,MA,M2,A
+ETU2026027,DIOUF,Yacine,yacine.diouf@uahb.sn,F,2004-06-04,GI,L1,B
+ETU2026028,WADE,Alioune,alioune.wade@uahb.sn,M,2003-03-29,GI,L2,B
+ETU2026029,DIAGNE,Nogaye,nogaye.diagne@uahb.sn,F,2002-07-18,GL,L3,B
+ETU2026030,GASSAMA,Ismaila,ismaila.gassama@uahb.sn,M,2001-01-22,MA,L3,A
