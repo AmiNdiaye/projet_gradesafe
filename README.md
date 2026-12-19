@@ -6,6 +6,8 @@ Un enseignant scanne une feuille de notes → l'OCR en extrait les valeurs → l
 
 Projet d'atelier Backend II — tourne en local sur Windows avec XAMPP.
 
+> 🚀 **Nouvelle contributrice ou nouveau contributeur ?** Commence par le [guide d'installation détaillé (INSTALL.md)](INSTALL.md) — prérequis, pas à pas et pièges fréquents.
+
 ---
 
 ## Stack
